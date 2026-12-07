@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Download Jivam
-description: "Install Jivam AI on macOS or Windows with one command. A native Ubuntu app is on the way; today Linux runs in your browser. Free to download — bring your own API key or use our managed access."
+description: "Install Jivam AI on macOS, Windows or Ubuntu with one command. Free to download — bring your own API key or use our managed access."
 permalink: /download/
 ---
 
@@ -57,14 +57,15 @@ permalink: /download/
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
     </div>
     <h3>Linux</h3>
-    <p class="dl-note">A native Ubuntu app is coming. Until then Jivam runs in your browser: run the installer, then start it with <code>jivam serve</code> and open the address it prints.</p>
+    <p class="dl-note">Run this in a terminal. It adds Jivam to your applications menu. A fresh Ubuntu desktop is missing two system libraries Jivam's window needs: the installer asks before installing them, and <code>sudo</code> asks for your password.</p>
     <div class="dl-cmd">
       <code>curl -fsSL https://jivamai.com/install.sh | bash</code>
       <button class="dl-copy" type="button" data-copy="curl -fsSL https://jivamai.com/install.sh | bash" aria-label="Copy command">Copy</button>
     </div>
     <div class="dl-fileinfo">
-      <span class="dl-tag">Runs in your browser today</span>
-      <span class="dl-tag muted">Desktop app: coming soon</span>
+      <span class="dl-tag">Tested on Ubuntu 22.04 and 24.04 (x86_64)</span>
+      <span class="dl-tag">Uses WebKitGTK</span>
+      <span class="dl-tag muted">Other CPUs: runs in your browser</span>
     </div>
   </div>
 
@@ -91,14 +92,14 @@ permalink: /download/
       <span class="dl-step-num">3</span>
       <div>
         <h4>Builds the app on your computer</h4>
-        <p>The script runs <code>jivam install</code>, which makes a small launcher for Jivam right on your machine: <code>Jivam.app</code> in your Applications folder on macOS, a Start menu and Desktop shortcut on Windows. The window is the web view your system already has (WebKit on macOS, WebView2 on Windows), so there is no big download, no signed installer for your system to question, and no background service. If an older version of Jivam left a background service or a Safari or Edge web app behind, the installer removes it. On a Windows 10 PC without WebView2, it offers Microsoft's own installer.</p>
+        <p>The script runs <code>jivam install</code>, which makes a small launcher for Jivam right on your machine: <code>Jivam.app</code> in your Applications folder on macOS, a Start menu and Desktop shortcut on Windows, an entry in the applications menu on Linux. The window is the web view your system already has (WebKit on macOS, WebView2 on Windows, WebKitGTK on Linux), so there is no big download, no signed installer for your system to question, and no background service. If an older version of Jivam left a background service or a Safari or Edge web app behind, the installer removes it. On a Windows 10 PC without WebView2, it offers Microsoft's own installer. On Ubuntu, if the WebKitGTK libraries are missing, it asks before installing them with <code>apt</code>.</p>
       </div>
     </li>
     <li>
       <span class="dl-step-num">4</span>
       <div>
         <h4>Launch it</h4>
-        <p>Jivam opens when the install finishes. After that, start it from Launchpad, Spotlight or the Dock on macOS, or from the Start menu on Windows. Closing the window quits Jivam. It runs only on your computer — nothing leaves it except your model API calls. When a new version is out Jivam tells you, and one click on <strong>Update</strong> installs it and restarts Jivam.</p>
+        <p>Jivam opens when the install finishes. After that, start it from Launchpad, Spotlight or the Dock on macOS, from the Start menu on Windows, or from your applications menu on Linux (search for “Jivam”). Closing the window quits Jivam. It runs only on your computer — nothing leaves it except your model API calls. When a new version is out Jivam tells you, and one click on <strong>Update</strong> installs it and restarts Jivam.</p>
       </div>
     </li>
   </ol>
@@ -111,6 +112,12 @@ permalink: /download/
       <div>
         <h4>Ask Jivam what's wrong</h4>
         <p>Run <code>jivam check</code>. It tests the app launcher and the window and says which one fails.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h4>No window on Linux?</h4>
+        <p>Without a desktop session (over SSH, for example), on a CPU other than x86_64, or until the window libraries are installed, Jivam opens in your browser instead. To start it that way yourself, run <code>jivam serve</code> and open the address it prints.</p>
       </div>
     </li>
     <li>
@@ -143,7 +150,6 @@ permalink: /download/
 <div class="dl-footer-note">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
   Free to download and use with your own <strong>Sarvam AI</strong> or <strong>Krutrim Cloud</strong> API key.
-  <a href="https://github.com/KarmaloopAI/Jivam/releases" target="_blank" rel="noopener">View release notes on GitHub →</a>
 </div>
 
 {% include cta-band.html headline="Questions or issues?" sub="Open a GitHub issue or reach us at hello@jivamai.com." button="Open GitHub →" button_url="https://github.com/KarmaloopAI/JivamAI" %}

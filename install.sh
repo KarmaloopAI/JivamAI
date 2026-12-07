@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Jivam installer for macOS (and Linux)
+# Jivam installer for macOS and Linux (Ubuntu and other x86_64 distributions)
 # Usage: curl -fsSL https://jivamai.com/install.sh | bash
 #
 # Mirrored from KarmaloopAI/Jivam's scripts/install.sh. Do not edit here: change it in that
@@ -72,6 +72,7 @@ install_node_linux() {
   sanitize_npmrc_for_nvm
   nvm install --lts
   nvm use --lts
+  nvm alias default node
 }
 
 # Look for a suitable Node.js on the *plain* PATH first, before touching nvm
@@ -120,16 +121,67 @@ npm install -g jivamai jiva-core
 ok "jivam $(jivam --version 2>/dev/null || node -e "const p=require('$(npm root -g)/jivamai/package.json');console.log(p.version)" 2>/dev/null || echo '') installed"
 ok "jiva-core installed"
 
-# ── 4. The Jivam app (macOS) ─────────────────────────────────────────────────
-# `jivam install` builds ~/Applications/Jivam.app on this Mac (a thin app that
-# uses macOS's own WebKit for its window — nothing is downloaded that macOS
-# would need to trust), removes the old background service and Safari web app
-# if an earlier version left them, and opens Jivam. Same as running it by hand
-# after `npm i -g jivamai jiva-core`.
-if [[ "$OS" == "Darwin" ]]; then
-  header "Step 3 of 3 — Setting up the Jivam app"
-  jivam install
+# ── 4. The Jivam app ──────────────────────────────────────────────────────────
+# `jivam install` builds the app on this machine: ~/Applications/Jivam.app on a
+# Mac (a thin app that uses macOS's own WebKit for its window), an entry in the
+# applications menu on Linux (a launcher plus a .desktop file under
+# ~/.local/share). Nothing is downloaded that the system would need to trust. It
+# also removes the old background service and Safari web app if an earlier
+# version left them, and opens Jivam. Same as running it by hand after
+# `npm i -g jivamai jiva-core`.
+
+# Linux: the window is drawn by WebKitGTK, which a stock Ubuntu desktop does not
+# have, and installing it takes root. Ask (Enter means yes; sudo then asks for the
+# password) and run the one command only on a yes.
+ensure_linux_window_libs() {
+  # Only x86_64 has a native window so far; `jivam install` says so for other CPUs.
+  [ "$(uname -m)" = "x86_64" ] || return 0
+  if [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+    warn "No graphical session here (are you on SSH?). Skipping the window libraries; Jivam is still added to your applications menu."
+    return 0
+  fi
+
+  # Read the list once into a variable: `grep -q` on a pipe ends the writer early, which `pipefail` reports as a failure.
+  local known
+  known="$({ /sbin/ldconfig -p 2>/dev/null || ldconfig -p 2>/dev/null; } || true)"
+  has_lib() { grep -q -- "$1" <<<"$known"; }
+  local pkgs=()
+  has_lib 'libwebkit2gtk-4.1.so.0' || pkgs+=(libwebkit2gtk-4.1-0)
+  has_lib 'libxdo.so.3' || pkgs+=(libxdo3)
+  if [ "${#pkgs[@]}" -eq 0 ]; then
+    ok "Window libraries already installed"
+    return 0
+  fi
+
+  warn "Jivam's window needs system libraries that aren't installed yet: ${pkgs[*]}"
+  if command -v apt-get &>/dev/null; then
+    local cmd="sudo apt-get update && sudo apt-get install -y ${pkgs[*]}"
+    local answer="n"
+    # stdin is the pipe from curl, so ask on the terminal itself, if there is one. No terminal means nobody
+    # to ask, which is a no. Enter is a yes: sudo still asks for the password.
+    if { : </dev/tty; } 2>/dev/null; then
+      printf "  Run '%s' now? [Y/n] " "$cmd" >/dev/tty
+      read -r answer </dev/tty || answer="n"
+      [ -z "$answer" ] && answer="y"
+    fi
+    if [[ "$answer" =~ ^[Yy] ]]; then
+      if bash -c "$cmd"; then ok "Window libraries installed"; else warn "That did not finish. Run it yourself: $cmd"; fi
+    else
+      echo "  To use Jivam's own window, run: $cmd"
+      echo "  Until then Jivam opens in your browser."
+    fi
+  elif command -v dnf &>/dev/null; then
+    echo "  Run: sudo dnf install webkit2gtk4.1 libxdo"
+  else
+    echo "  Install WebKitGTK 4.1 and libxdo with your package manager (they provide libwebkit2gtk-4.1.so.0 and libxdo.so.3)."
+  fi
+}
+
+header "Step 3 of 3 — Setting up the Jivam app"
+if [[ "$OS" == "Linux" ]]; then
+  ensure_linux_window_libs
 fi
+jivam install
 
 # ── Done ──────────────────────────────────────────────────────────────────────
 echo ""
@@ -137,8 +189,9 @@ echo -e "${BOLD}${GREEN}All done!${NC} Jivam is installed."
 echo ""
 if [[ "$OS" == "Darwin" ]]; then
   echo "  Jivam is open. Next time, launch it from Applications, Spotlight or the Dock (right-click its icon > Options > Keep in Dock)."
-  echo "  Jivam tells you when an update is available."
 else
-  echo -e "  Linux has no native Jivam window yet. Run ${BOLD}jivam serve${NC} to use it in your browser."
+  echo "  Open Jivam from your applications menu (search for \"Jivam\"), or run jivam in a terminal."
+  echo "  Without a desktop session, run jivam serve and open the address it prints."
 fi
+echo "  Jivam tells you when an update is available."
 echo ""

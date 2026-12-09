@@ -1,11 +1,13 @@
 ---
 layout: post
 title: "Introducing Jivam AI: A Desktop AI Built for India"
+description: "Why we built a native desktop client for frontier Indian reasoning models, and what makes Sarvam-105B different."
 date: 2026-04-28
 category: Announcement
 excerpt_text: "Why we built a native desktop client for frontier Indian reasoning models — and what makes Sarvam-105B different from everything else available today."
 author: Jivam Team
 read_time: "4 min read"
+image: "/assets/images/og-default.jpg"
 thumb_bg: "linear-gradient(135deg, #2a1f5c 0%, #1a1040 50%, #3d2680 100%)"
 ---
 

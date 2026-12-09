@@ -1,11 +1,13 @@
 ---
 layout: post
 title: "How We Built Code Mode: Deep Reasoning for Developers"
+description: "How Code Mode pairs a clean editor experience with a model that genuinely reasons about your code, step by step."
 date: 2026-04-20
 category: Engineering
 excerpt_text: "An inside look at our approach to pairing a clean editor experience with a model that genuinely reasons about your code."
 author: Jivam Team
 read_time: "7 min read"
+image: "/assets/images/og-default.jpg"
 thumb_bg: "linear-gradient(135deg, #1a2550 0%, #0e1a3d 100%)"
 ---
 

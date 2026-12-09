@@ -1,11 +1,13 @@
 ---
 layout: post
 title: "Why Sarvam-105B Changes Everything for Indian Developers"
+description: "What makes Sarvam-105B's reasoning stand apart, and why it changes what a desktop AI can do for developers in India."
 date: 2026-03-30
 category: Engineering
 excerpt_text: "A technical deep-dive into what makes Sarvam-105B's reasoning capabilities stand apart from other models available today."
 author: Jivam Team
 read_time: "6 min read"
+image: "/assets/images/og-default.jpg"
 thumb_bg: "linear-gradient(135deg, #1d2040 0%, #12163a 100%)"
 ---
 

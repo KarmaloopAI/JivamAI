@@ -1,11 +1,13 @@
 ---
 layout: post
 title: "Cowork: The Future of Human-AI Collaboration"
+description: "A workspace where AI and humans share long-horizon projects with memory and autonomy. What Cowork is and why we are building it."
 date: 2026-04-10
 category: Vision
 excerpt_text: "We're building something new — a workspace where AI and humans share long-horizon projects with memory and autonomy."
 author: Jivam Team
 read_time: "5 min read"
+image: "/assets/images/og-default.jpg"
 thumb_bg: "linear-gradient(135deg, #1f1a50 0%, #150e3d 100%)"
 ---
 

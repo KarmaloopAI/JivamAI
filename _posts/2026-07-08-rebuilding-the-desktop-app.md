@@ -1,11 +1,13 @@
 ---
 layout: post
 title: "Rebuilding Jivam's Desktop App From the Ground Up"
+description: "We replaced Electron with a lightweight local server and a native install flow. Why we rebuilt Jivam's desktop app from scratch."
 date: 2026-07-08
 category: Engineering
 excerpt_text: "We tore out Electron and rebuilt Jivam's desktop app as a lightweight local server with a native install flow. Here's why, and what changed for you."
 author: Jivam Team
 read_time: "6 min read"
+image: "/assets/images/og-default.jpg"
 thumb_bg: "linear-gradient(135deg, #1c2a4a 0%, #0d1530 100%)"
 ---
 

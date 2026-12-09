@@ -1,11 +1,13 @@
 ---
 layout: post
 title: "On Building AI Infrastructure for a Billion Users"
+description: "Why India needs its own AI stack, from training data to inference, and what Krutrim Cloud makes possible for Indian developers."
 date: 2026-03-05
 category: Vision
 excerpt_text: "Why India needs its own AI stack — from training data to inference infrastructure — and what Krutrim Cloud makes possible."
 author: Jivam Team
 read_time: "8 min read"
+image: "/assets/images/og-default.jpg"
 thumb_bg: "linear-gradient(135deg, #1a1a40 0%, #0f0f2e 100%)"
 ---
 

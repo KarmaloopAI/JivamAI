@@ -1,11 +1,13 @@
 ---
 layout: post
 title: "Designing a Desktop AI That Doesn't Feel Like a Website"
+description: "The principles behind Jivam's native desktop UI: density, speed, and why conversations live in a sidebar, not a browser tab."
 date: 2026-03-18
 category: Design
 excerpt_text: "On the principles behind Jivam's native UI — density, speed, and why we chose a sidebar-first layout for conversations."
 author: Jivam Team
 read_time: "5 min read"
+image: "/assets/images/og-default.jpg"
 thumb_bg: "linear-gradient(135deg, #1e1535 0%, #130e2a 100%)"
 ---
 

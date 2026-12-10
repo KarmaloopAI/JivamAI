@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Download Jivam
-description: "Install Jivam AI on macOS, Windows or Ubuntu with one command. Free to download — bring your own API key or use our managed access."
+description: "Install Jivam AI on macOS, Windows or Ubuntu with one command. Free to download and use with your own Sarvam AI or Krutrim Cloud API key, or use managed access."
 permalink: /download/
 ---
 
@@ -35,7 +35,7 @@ permalink: /download/
       <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-13.051-1.801"/></svg>
     </div>
     <h3>Windows</h3>
-    <p class="dl-note">Run this in PowerShell — no admin rights needed. It adds Jivam to your Start menu and Desktop.</p>
+    <p class="dl-note">Run this in PowerShell. No admin rights needed. It adds Jivam to your Start menu and Desktop.</p>
     <div class="dl-cmd">
       <code>irm https://jivamai.com/install.ps1 | iex</code>
       <button class="dl-copy" type="button" data-copy="irm https://jivamai.com/install.ps1 | iex" aria-label="Copy command">Copy</button>
@@ -72,20 +72,46 @@ permalink: /download/
 </div>
 
 <div class="dl-steps-section">
+  <h2>Use your own API key</h2>
+  <p>Jivam is a bring-your-own-key desktop app. Connect a Sarvam AI or Krutrim Cloud API key and the full app is free: no subscription, no message limits, no credit card. Your key stays on your computer and your API calls go straight from Jivam to the provider.</p>
+  <ul class="dl-steps">
+    <li>
+      <div>
+        <h4>Sarvam AI</h4>
+        <p>One-click setup for Sarvam-105B, India's most capable reasoning model. Create a key in your Sarvam AI account, paste it into Jivam's provider setup, and you are running. Sarvam's standard plan caps completions at 4,096 output tokens and 40 requests a minute; Jivam respects both limits automatically.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h4>Krutrim Cloud</h4>
+        <p>Point Jivam at Ola Krutrim Cloud with your own key. The default model is gpt-oss-120b, and vision runs through a bundled multimodal model.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h4>Groq, Together AI and any OpenAI-compatible endpoint</h4>
+        <p>Not locked to India's models. Jivam also has one-click presets for Groq and Together AI, and an OpenAI-compatible option where you set your own endpoint and model. Switch models mid-session from the model picker.</p>
+      </div>
+    </li>
+  </ul>
+  <p>Prefer not to set up a key? The <a href="/pricing/">managed plans</a> handle API access for you, starting free with 50 messages a day.</p>
+</div>
+
+<div class="dl-steps-section">
   <h2>What happens when you run it</h2>
   <ol class="dl-steps">
     <li>
       <span class="dl-step-num">1</span>
       <div>
         <h4>Checks (and installs) Node.js</h4>
-        <p>If Node.js 20+ isn't already on your machine, the script installs the latest LTS release for you — nothing to do manually, and no admin rights required (on Windows, it falls back to a per-user install if it can't get elevated permissions).</p>
+        <p>If Node.js 20+ isn't already on your machine, the script installs the latest LTS release for you. Nothing to do manually, and no admin rights required (on Windows, it falls back to a per-user install if it can't get elevated permissions).</p>
       </div>
     </li>
     <li>
       <span class="dl-step-num">2</span>
       <div>
         <h4>Installs Jivam globally via npm</h4>
-        <p><code>npm install -g jivamai jiva-core</code> — the Jivam CLI and the underlying agent engine, both pulled straight from the npm registry.</p>
+        <p><code>npm install -g jivamai jiva-core</code> pulls in the Jivam CLI and the underlying agent engine, both pulled straight from the npm registry.</p>
       </div>
     </li>
     <li>
@@ -99,7 +125,7 @@ permalink: /download/
       <span class="dl-step-num">4</span>
       <div>
         <h4>Launch it</h4>
-        <p>Jivam opens when the install finishes. After that, start it from Launchpad, Spotlight or the Dock on macOS, from the Start menu on Windows, or from your applications menu on Linux (search for “Jivam”). Closing the window quits Jivam. It runs only on your computer — nothing leaves it except your model API calls. When a new version is out Jivam tells you, and one click on <strong>Update</strong> installs it and restarts Jivam.</p>
+        <p>Jivam opens when the install finishes. After that, start it from Launchpad, Spotlight or the Dock on macOS, from the Start menu on Windows, or from your applications menu on Linux (search for “Jivam”). Closing the window quits Jivam. It runs only on your computer. Nothing leaves it except your model API calls. When a new version is out Jivam tells you, and one click on <strong>Update</strong> installs it and restarts Jivam.</p>
       </div>
     </li>
   </ol>

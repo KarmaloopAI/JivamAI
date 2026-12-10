@@ -1,8 +1,17 @@
 title: Jivam AI
-description: "A desktop AI built on India's frontier reasoning model. Chat, code, and soon — cowork."
+description: "A desktop AI built on India's frontier reasoning model. Chat, code, and soon, cowork."
 url: "https://jivamai.com"
 baseurl: ""
 logo: "/assets/images/logo.png"
+
+# Organization schema: jekyll-seo-tag emits sameAs links so search engines and
+# AI assistants can connect Jivam AI to the company entity.
+social:
+  name: Gritsa
+  links:
+    - https://gritsa.com
+    - https://in.linkedin.com/company/gritsa-technologies
+    - https://www.facebook.com/GritsaTech/
 
 # Default Open Graph image (1200x630 crop of the app screenshot). seo-tag uses
 # page.image when set, else this. Override per page with an `image:` in front matter.

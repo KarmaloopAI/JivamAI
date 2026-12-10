@@ -11,19 +11,19 @@ image: "/assets/images/og-default.jpg"
 thumb_bg: "linear-gradient(135deg, #1d2040 0%, #12163a 100%)"
 ---
 
-When we started building Jivam, we evaluated every major frontier model. Claude, GPT-4o, Gemini, Llama — we ran them all through the same battery of tests. Sarvam-105B won on the dimensions that matter most for Indian developers, and we want to explain exactly why.
+When we started building Jivam, we evaluated every major frontier model. We ran GPT-4o, Gemini and Llama through the same battery of tests. Sarvam-105B won on the dimensions that matter most for Indian developers, and we want to explain exactly why.
 
 ## What "reasoning" actually means
 
 The word gets thrown around a lot. For us, it has a specific meaning: can the model hold multiple constraints in mind simultaneously, work through a problem step by step, and arrive at a correct answer without hallucinating intermediate steps?
 
-Most models are good at this for simple problems. Sarvam-105B is consistently good at this for *hard* problems — the kind that require juggling business logic, language semantics, and technical correctness all at once.
+Most models are good at this for simple problems. Sarvam-105B is consistently good at this for *hard* problems, the kind that require juggling business logic, language semantics, and technical correctness all at once.
 
 ## The multilingual edge
 
 India is linguistically diverse in a way that English-first models simply weren't designed for. Code comments in Hindi. Documentation that switches between Tamil and English. User requirements described in Telugu, implemented in Python.
 
-Sarvam-105B handles this natively. Not through translation — through genuine multilingual understanding trained at scale on Indian language data.
+Sarvam-105B handles this natively. Not through translation but through genuine multilingual understanding trained at scale on Indian language data.
 
 ## What this means in practice
 

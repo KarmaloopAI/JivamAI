@@ -9,6 +9,7 @@ Jivam AI is built by [Gritsa Technologies](https://gritsa.com), which builds AI 
 - [Home](https://jivamai.com/): what Jivam is, its three modes, and the model behind it.
 - [Download](https://jivamai.com/download/): one-command installers for macOS, Windows and Ubuntu. Free to install; bring your own Sarvam AI or Krutrim Cloud API key, or use managed access.
 - [Own API key](https://jivamai.com/own-api-key/): how bring-your-own-key works in Jivam, with steps for Sarvam AI, Krutrim Cloud, Groq, Together AI and any OpenAI-compatible endpoint.
+- [Krutrim Cloud desktop app](https://jivamai.com/krutrim-cloud-desktop-app/): how to run Jivam on a Krutrim Cloud API key, with setup steps and what it costs.
 - [Pricing](https://jivamai.com/pricing/): plans and what each includes.
 - [Blog](https://jivamai.com/blog/): announcements and engineering notes.
 - [Changelog](https://jivamai.com/changelog/): release history.

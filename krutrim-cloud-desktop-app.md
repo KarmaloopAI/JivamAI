@@ -5,6 +5,8 @@ description: "Jivam is a free Krutrim Cloud desktop app for macOS, Windows and U
 permalink: /krutrim-cloud-desktop-app/
 ---
 
+# Krutrim Cloud desktop app: Jivam
+
 Jivam is a free desktop app for Krutrim Cloud. Install it on macOS, Windows or Ubuntu with
 one command, paste a Krutrim Cloud API key, and the full app is free: no subscription, no
 message limits, no credit card. Your key stays on your computer and your API calls go

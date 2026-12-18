@@ -5,6 +5,8 @@ description: "Jivam is a free desktop AI chat app that runs on your own API key,
 permalink: /own-api-key/
 ---
 
+# AI chat app with your own API key
+
 Jivam is a free desktop AI chat app that runs on your own API key. Install it on macOS,
 Windows or Ubuntu with one command, paste a key from Sarvam AI, Krutrim Cloud, Groq, Together
 AI or any OpenAI-compatible endpoint, and the full app is free: no subscription, no message

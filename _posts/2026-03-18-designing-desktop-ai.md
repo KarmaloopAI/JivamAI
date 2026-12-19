@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Designing a Desktop AI That Doesn't Feel Like a Website"
+title: "A Desktop AI That Doesn't Feel Like a Website"
 description: "The principles behind Jivam's native desktop UI: density, speed, and why conversations live in a sidebar, not a browser tab."
 date: 2026-03-18
 category: Design

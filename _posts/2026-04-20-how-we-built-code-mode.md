@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "How We Built Code Mode: Deep Reasoning for Developers"
+title: "How We Built Code Mode for Deep Reasoning"
 description: "How Code Mode pairs a clean editor experience with a model that genuinely reasons about your code, step by step."
 date: 2026-04-20
 category: Engineering

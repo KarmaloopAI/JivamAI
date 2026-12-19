@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Why Sarvam-105B Changes Everything for Indian Developers"
+title: "What Sarvam-105B Means for Indian Developers"
 description: "What makes Sarvam-105B's reasoning stand apart, and why it changes what a desktop AI can do for developers in India."
 date: 2026-03-30
 category: Engineering

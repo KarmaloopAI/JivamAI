@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Jivam Supports Hindi, Tamil, Telugu and 19 More Languages"
+title: "Jivam Works in All 22 Scheduled Indian Languages"
 description: "Jivam works natively across all 22 scheduled Indian languages, because Sarvam-105B was trained on them. What that means in practice."
 date: 2026-02-20
 category: Announcement
